@@ -1,0 +1,624 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ salon.name }} — {{ salon.subtitle_ru }}</title>
+  <meta name="description" content="{{ salon.tagline_ru }}">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0b0d'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23d4af37' stroke-width='2'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23efd275' font-family='Georgia,serif' font-size='26' font-weight='700'%3EMA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body data-lang="{{ lang }}">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="{{ salon.name }}">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="1.5" y="1.5" width="33" height="33" rx="9" stroke="url(#goldGrad)" stroke-width="1.3"/>
+            <path d="M10 24V12L18 20L26 12V24" stroke="url(#goldGrad)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="goldGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F2D785"/>
+                <stop offset="1" stop-color="#B88E36"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">{{ salon.name }}</span>
+          <span class="brand-sub">TASHKENT ATELIER</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Навигация">
+        <a href="#story" data-i18n="nav_story">О доме</a>
+        <a href="#services" data-i18n="nav_services">Услуги и цены</a>
+        <a href="#masters" data-i18n="nav_masters">Мастера</a>
+        <a href="#gallery" data-i18n="nav_gallery">Лукбук</a>
+        <a href="#reviews" data-i18n="nav_reviews">Отзывы</a>
+        <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-icon-btn desktop-lookup" data-open-lookup data-i18n="nav_lookup">Моя бронь</button>
+        <div class="lang-switch" role="group" aria-label="Выбор языка">
+          <button type="button" class="lang-btn {% if lang == 'ru' %}is-active{% endif %}" data-lang-btn="ru">RU</button>
+          <button type="button" class="lang-btn {% if lang == 'uz' %}is-active{% endif %}" data-lang-btn="uz">UZ</button>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm desktop-cta" data-open-booking data-i18n="cta_book">Записаться</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#story" data-drawer-link data-i18n="nav_story">О доме</a>
+        <a href="#services" data-drawer-link data-i18n="nav_services">Услуги и цены</a>
+        <a href="#masters" data-drawer-link data-i18n="nav_masters">Мастера</a>
+        <a href="#gallery" data-drawer-link data-i18n="nav_gallery">Лукбук</a>
+        <a href="#reviews" data-drawer-link data-i18n="nav_reviews">Отзывы</a>
+        <a href="#contacts" data-drawer-link data-i18n="nav_contacts">Контакты</a>
+        <button type="button" class="drawer-action-link" data-open-lookup data-drawer-link data-i18n="nav_lookup">Проверить запись по коду</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Editorial Hero -->
+    <section id="hero" class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge reveal">
+            <span class="dot {% if not salon.is_open_today %}is-closed{% endif %}"></span>
+            <span class="bilingual" data-ru="{{ salon.work_hours_ru }}" data-uz="{{ salon.work_hours_uz }}">
+              {% if lang == 'uz' %}{{ salon.work_hours_uz }}{% else %}{{ salon.work_hours_ru }}{% endif %}
+            </span>
+          </div>
+
+          <span class="hero-kicker reveal bilingual" data-ru="{{ salon.subtitle_ru }}" data-uz="{{ salon.subtitle_uz }}">
+            {% if lang == 'uz' %}{{ salon.subtitle_uz }}{% else %}{{ salon.subtitle_ru }}{% endif %}
+          </span>
+
+          <h1 class="hero-title reveal">{{ salon.name }}</h1>
+
+          <p class="hero-subtitle reveal bilingual" data-ru="{{ salon.tagline_ru }}" data-uz="{{ salon.tagline_uz }}">
+            {% if lang == 'uz' %}{{ salon.tagline_uz }}{% else %}{{ salon.tagline_ru }}{% endif %}
+          </p>
+
+          <div class="hero-actions reveal">
+            <button type="button" class="btn btn-gold btn-lg" data-open-booking data-i18n="cta_book_online">Записаться онлайн</button>
+            <a href="#services" class="btn btn-outline btn-lg" data-i18n="cta_prices">Смотреть прайс</a>
+            {% if bot_username %}
+            <a href="https://t.me/{{ bot_username }}?start=book" target="_blank" rel="noopener" class="btn btn-ghost btn-lg" data-i18n="cta_tg_bot">Telegram-консьерж ↗</a>
+            {% else %}
+            <a href="{{ salon.telegram_url }}" target="_blank" rel="noopener" class="btn btn-ghost btn-lg" data-i18n="cta_tg_bot">Telegram-консьерж ↗</a>
+            {% endif %}
+          </div>
+
+          <div class="hero-stats reveal">
+            <div class="stat-pill">
+              <strong>{{ salon.years_experience }}+</strong>
+              <span data-i18n="stat_years">лет мастерства</span>
+            </div>
+            <div class="stat-pill">
+              <strong>{{ salon.rating_score }} ★</strong>
+              <span data-i18n="stat_rating">средний рейтинг</span>
+            </div>
+            <div class="stat-pill">
+              <strong>{{ salon.guests_count_label }}</strong>
+              <span data-i18n="stat_guests">визитов гостей</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-frame">
+            <img src="{% static 'brand/hero-atelier.jpg' %}" alt="{{ salon.name }} interior" class="hero-photo">
+            <div class="hero-frame-scrim"></div>
+            <div class="hero-floating-card">
+              <span class="floating-kicker" data-i18n="meta_address">Адрес ателье</span>
+              <strong class="bilingual" data-ru="{{ salon.city_address_ru }}" data-uz="{{ salon.city_address_uz }}">
+                {% if lang == 'uz' %}{{ salon.city_address_uz }}{% else %}{{ salon.city_address_ru }}{% endif %}
+              </strong>
+              <a class="floating-phone" href="tel:{{ salon.phone|cut:' ' }}">{{ salon.phone }}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Brand Philosophy -->
+    <section id="story" class="section section-alt">
+      <div class="container">
+        <div class="story-layout">
+          <div class="story-lead reveal">
+            <span class="section-kicker" data-i18n="kicker_story">Философия дома</span>
+            <h2 class="section-title" data-i18n="title_story">Больше, чем просто стрижка</h2>
+            <p class="story-text bilingual" data-ru="{{ salon.story_ru }}" data-uz="{{ salon.story_uz }}">
+              {% if lang == 'uz' %}{{ salon.story_uz }}{% else %}{{ salon.story_ru }}{% endif %}
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card reveal">
+              <span class="pillar-num">01</span>
+              <h3 data-i18n="pillar_1_title">Архитектурная точность</h3>
+              <p data-i18n="pillar_1_desc">Подбор формы с учётом геометрии лица и структуры волос, чтобы укладка держалась недели.</p>
+            </article>
+            <article class="pillar-card reveal">
+              <span class="pillar-num">02</span>
+              <h3 data-i18n="pillar_2_title">Косметика Atelier</h3>
+              <p data-i18n="pillar_2_desc">Оригинальные линии Davines и Balmain Hair, а также безупречная медицинская стерильность.</p>
+            </article>
+            <article class="pillar-card reveal">
+              <span class="pillar-num">03</span>
+              <h3 data-i18n="pillar_3_title">Единая CRM и бонусы</h3>
+              <p data-i18n="pillar_3_desc">Сайт и Telegram-бот синхронизированы в реальном времени: код брони, напоминания и кэшбэк {{ salon.bonus_percent }}%.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Services & Pricelist -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <span class="section-kicker" data-i18n="kicker_services">Меню услуг</span>
+            <h2 class="section-title" data-i18n="title_services">Услуги и цены</h2>
+          </div>
+          <div class="category-tabs" role="tablist">
+            <button type="button" class="tab-btn is-active" data-category="all" data-i18n="cat_all">Все</button>
+            <button type="button" class="tab-btn" data-category="men" data-i18n="cat_men">Мужской зал</button>
+            <button type="button" class="tab-btn" data-category="women" data-i18n="cat_women">Женский зал</button>
+            <button type="button" class="tab-btn" data-category="color" data-i18n="cat_color">Окрашивание</button>
+            <button type="button" class="tab-btn" data-category="care" data-i18n="cat_care">Уход</button>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          {% for service in services %}
+          <article class="service-card {% if service.is_featured %}is-featured{% endif %} reveal" data-service-category="{{ service.category }}">
+            <div class="service-top">
+              <div class="service-info">
+                {% if service.badge_ru or service.badge_uz %}
+                <span class="service-badge bilingual" data-ru="{{ service.badge_ru }}" data-uz="{{ service.badge_uz }}">
+                  {% if lang == 'uz' %}{{ service.badge_uz|default:service.badge_ru }}{% else %}{{ service.badge_ru|default:service.badge_uz }}{% endif %}
+                </span>
+                {% endif %}
+                <h3 class="service-name bilingual" data-ru="{{ service.name_ru }}" data-uz="{{ service.name_uz }}">
+                  {% if lang == 'uz' %}{{ service.name_uz }}{% else %}{{ service.name_ru }}{% endif %}
+                </h3>
+                {% if service.description_ru or service.description_uz %}
+                <p class="service-desc bilingual" data-ru="{{ service.description_ru }}" data-uz="{{ service.description_uz }}">
+                  {% if lang == 'uz' %}{{ service.description_uz }}{% else %}{{ service.description_ru }}{% endif %}
+                </p>
+                {% endif %}
+              </div>
+              <div class="service-price-wrap">
+                <span class="service-price" data-price="{{ service.price }}" data-currency-ru="{{ salon.currency_ru }}" data-currency-uz="{{ salon.currency_uz }}">
+                  {{ service.price }} {% if lang == 'uz' %}{{ salon.currency_uz }}{% else %}{{ salon.currency_ru }}{% endif %}
+                </span>
+                <span class="service-duration">{{ service.duration_minutes }} <span data-i18n="min_short">мин</span></span>
+              </div>
+            </div>
+            <div class="service-footer">
+              <button type="button" class="btn btn-subtle" data-open-booking data-service-id="{{ service.id }}" data-i18n="btn_choose_service">Выбрать услугу</button>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Masters / Artisans -->
+    <section id="masters" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="kicker_masters">Команда дома</span>
+          <h2 class="section-title" data-i18n="title_masters">Мастера и стилисты</h2>
+        </div>
+
+        <div class="masters-grid">
+          {% for master in masters %}
+          <article class="master-card reveal">
+            <div class="master-head">
+              <div class="master-avatar">
+                {% if master.photo %}
+                  <img src="{{ master.photo.url }}" alt="{{ master.name_ru }}">
+                {% else %}
+                  <span>{{ master.initials }}</span>
+                {% endif %}
+              </div>
+              <div class="master-badges">
+                <span class="master-chip">★ {{ master.rating }}</span>
+                <span class="master-chip">{{ master.experience_years }} <span data-i18n="years_short">лет</span></span>
+              </div>
+            </div>
+
+            <h3 class="master-name bilingual" data-ru="{{ master.name_ru }}" data-uz="{{ master.name_uz }}">
+              {% if lang == 'uz' %}{{ master.name_uz }}{% else %}{{ master.name_ru }}{% endif %}
+            </h3>
+            <p class="master-role bilingual" data-ru="{{ master.specialty_ru }}" data-uz="{{ master.specialty_uz }}">
+              {% if lang == 'uz' %}{{ master.specialty_uz }}{% else %}{{ master.specialty_ru }}{% endif %}
+            </p>
+            {% if master.bio_ru or master.bio_uz %}
+            <p class="master-bio bilingual" data-ru="{{ master.bio_ru }}" data-uz="{{ master.bio_uz }}">
+              {% if lang == 'uz' %}{{ master.bio_uz }}{% else %}{{ master.bio_ru }}{% endif %}
+            </p>
+            {% endif %}
+            {% if master.instagram_handle %}
+            <span class="master-ig">{{ master.instagram_handle }}</span>
+            {% endif %}
+            <button type="button" class="btn btn-outline btn-full" data-open-booking data-master-id="{{ master.id }}" data-i18n="btn_book_master">Записаться к мастеру</button>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Lookbook / Portfolio -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="kicker_gallery">Lookbook</span>
+          <h2 class="section-title" data-i18n="title_gallery">Эстетика в деталях</h2>
+          <p class="section-note" data-i18n="gallery_note">Нажмите на любой образ, чтобы рассмотреть детали и записаться на похожий стиль.</p>
+        </div>
+
+        <div class="gallery-grid">
+          {% for item in gallery_items %}
+          <figure class="gallery-card reveal"
+            data-lookbook-item
+            data-img="{% if item.image %}{{ item.image.url }}{% elif item.static_image %}{% static item.static_image %}{% endif %}"
+            data-title-ru="{{ item.title_ru }}"
+            data-title-uz="{{ item.title_uz }}"
+            data-cat-ru="{{ item.category_ru }}"
+            data-cat-uz="{{ item.category_uz }}"
+            data-desc-ru="{{ item.description_ru }}"
+            data-desc-uz="{{ item.description_uz }}">
+            <div class="gallery-media">
+              {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.title_ru }}" class="gallery-img" loading="lazy">
+              {% elif item.static_image %}
+                <img src="{% static item.static_image %}" alt="{{ item.title_ru }}" class="gallery-img" loading="lazy">
+              {% else %}
+                <img src="{% static 'brand/hero-atelier.jpg' %}" alt="{{ item.title_ru }}" class="gallery-img" loading="lazy">
+              {% endif %}
+              <span class="gallery-zoom" aria-hidden="true">↗</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="gallery-tag bilingual" data-ru="{{ item.category_ru }}" data-uz="{{ item.category_uz }}">
+                {% if lang == 'uz' %}{{ item.category_uz }}{% else %}{{ item.category_ru }}{% endif %}
+              </span>
+              <strong class="bilingual" data-ru="{{ item.title_ru }}" data-uz="{{ item.title_uz }}">
+                {% if lang == 'uz' %}{{ item.title_uz }}{% else %}{{ item.title_ru }}{% endif %}
+              </strong>
+              {% if item.description_ru or item.description_uz %}
+              <span class="gallery-desc bilingual" data-ru="{{ item.description_ru }}" data-uz="{{ item.description_uz }}">
+                {% if lang == 'uz' %}{{ item.description_uz }}{% else %}{{ item.description_ru }}{% endif %}
+              </span>
+              {% endif %}
+            </figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Verified Reviews -->
+    <section id="reviews" class="section section-alt">
+      <div class="container">
+        <div class="section-head-split reveal">
+          <div>
+            <span class="section-kicker" data-i18n="kicker_reviews">Впечатления гостей</span>
+            <h2 class="section-title" data-i18n="title_reviews">Отзывы о визите</h2>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" data-open-review data-i18n="btn_leave_review">Оставить отзыв</button>
+        </div>
+
+        {% if reviews %}
+        <div class="reviews-grid">
+          {% for review in reviews %}
+          <article class="review-card reveal">
+            <div class="review-top">
+              <div class="review-stars" aria-label="{{ review.rating }} из 5">
+                {% for _ in "12345"|make_list %}
+                  {% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}
+                {% endfor %}
+              </div>
+              <span class="review-source">{{ review.source_label }}</span>
+            </div>
+            <p class="review-text bilingual" data-ru="{{ review.text_ru }}" data-uz="{{ review.text_uz|default:review.text_ru }}">
+              {% if lang == 'uz' %}{{ review.text_uz|default:review.text_ru }}{% else %}{{ review.text_ru }}{% endif %}
+            </p>
+            <div class="review-footer">
+              <strong class="review-author">{{ review.author_name }}</strong>
+              {% if review.service_label %}
+              <span class="review-service">{{ review.service_label }}</span>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="reviews-empty reveal">
+          <p class="reviews-empty-lead" data-i18n="reviews_empty">
+            Мы публикуем только подтверждённые отзывы гостей. Поделитесь впечатлениями после визита!
+          </p>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    <!-- 7. Contacts, Concierge & Map -->
+    <section id="contacts" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="kicker_contacts">Локация и связь</span>
+          <h2 class="section-title" data-i18n="title_contacts">Контакты и карта</h2>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card reveal">
+            <div class="contact-row">
+              <span class="contact-label" data-i18n="meta_address">Адрес</span>
+              <p class="contact-value bilingual" data-ru="{{ salon.city_address_ru }}" data-uz="{{ salon.city_address_uz }}">
+                {% if lang == 'uz' %}{{ salon.city_address_uz }}{% else %}{{ salon.city_address_ru }}{% endif %}
+              </p>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label" data-i18n="meta_hours">Часы работы</span>
+              <p class="contact-value bilingual" data-ru="{{ salon.work_hours_ru }}" data-uz="{{ salon.work_hours_uz }}">
+                {% if lang == 'uz' %}{{ salon.work_hours_uz }}{% else %}{{ salon.work_hours_ru }}{% endif %}
+              </p>
+            </div>
+            <div class="contact-row-split">
+              <div class="contact-row">
+                <span class="contact-label" data-i18n="meta_phone">Телефон</span>
+                <a class="contact-value gold-link" href="tel:{{ salon.phone|cut:' ' }}">{{ salon.phone }}</a>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Email</span>
+                <a class="contact-value" href="mailto:{{ salon.email }}">{{ salon.email }}</a>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="{{ salon.telegram_url }}" target="_blank" rel="noopener" class="btn btn-outline">Telegram</a>
+              <a href="{{ salon.instagram_url }}" target="_blank" rel="noopener" class="btn btn-outline">Instagram</a>
+            </div>
+
+            <div class="contact-actions">
+              <button type="button" class="btn btn-gold btn-full" data-open-booking data-i18n="cta_book_online">Записаться онлайн</button>
+              <button type="button" class="btn btn-subtle btn-full" data-open-lookup data-i18n="btn_check_booking">Проверить или отменить запись</button>
+            </div>
+          </div>
+
+          <div class="map-card reveal">
+            <iframe
+              title="Карта салона"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.openstreetmap.org/export/embed.html?bbox={{ salon.map_lon|add:'-0.01' }}%2C{{ salon.map_lat|add:'-0.01' }}%2C{{ salon.map_lon|add:'0.01' }}%2C{{ salon.map_lat|add:'0.01' }}&layer=mapnik&marker={{ salon.map_lat }}%2C{{ salon.map_lon }}">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>{{ salon.name }}</strong>
+        <span class="bilingual" data-ru="{{ salon.city_address_ru }}" data-uz="{{ salon.city_address_uz }}">
+          {% if lang == 'uz' %}{{ salon.city_address_uz }}{% else %}{{ salon.city_address_ru }}{% endif %}
+        </span>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-btn" data-open-lookup data-i18n="nav_lookup">Моя бронь</button>
+        <a href="/admin/" class="admin-link" data-i18n="footer_admin">CRM / Админ-панель</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky bar -->
+  <div class="mobile-sticky-bar">
+    <a href="#services" class="btn btn-outline btn-sm" data-i18n="cta_prices_short">Прайс</a>
+    <button type="button" class="btn btn-gold btn-sm" data-open-booking data-i18n="cta_book">Записаться</button>
+  </div>
+
+  <!-- Booking Concierge Modal -->
+  <div id="bookingModal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-booking></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">{{ salon.name }}</span>
+          <h2 data-i18n="modal_title">Онлайн-запись</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-booking aria-label="Закрыть">×</button>
+      </div>
+
+      <form id="bookingForm" class="booking-form">
+        {% csrf_token %}
+        <div class="field">
+          <label for="bookService" data-i18n="field_service">Услуга</label>
+          <select id="bookService" name="service_id" required>
+            {% for service in services %}
+            <option value="{{ service.id }}" data-ru="{{ service.name_ru }} — {{ service.price }} {{ salon.currency_ru }}" data-uz="{{ service.name_uz }} — {{ service.price }} {{ salon.currency_uz }}">
+              {% if lang == 'uz' %}{{ service.name_uz }} — {{ service.price }} {{ salon.currency_uz }}{% else %}{{ service.name_ru }} — {{ service.price }} {{ salon.currency_ru }}{% endif %}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="bookMaster" data-i18n="field_master">Мастер</label>
+          <select id="bookMaster" name="master_id" required>
+            {% for master in masters %}
+            <option value="{{ master.id }}" data-ru="{{ master.name_ru }}" data-uz="{{ master.name_uz }}">
+              {% if lang == 'uz' %}{{ master.name_uz }}{% else %}{{ master.name_ru }}{% endif %}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="bookDate" data-i18n="field_date">Дата визита</label>
+          <div class="date-chips" id="dateChips">
+            {% for d in date_options|slice:":7" %}
+            <button type="button" class="date-chip {% if forloop.first %}is-selected{% endif %}" data-date-val="{{ d.isoformat }}">
+              <span>{{ d|date:"d.m" }}</span>
+            </button>
+            {% endfor %}
+          </div>
+          <input id="bookDate" name="date" type="date" min="{{ min_date }}" max="{{ max_date }}" value="{{ min_date }}" required>
+        </div>
+
+        <div class="field">
+          <label data-i18n="field_time">Свободное время</label>
+          <div id="slotsContainer" class="slots-grid"></div>
+          <input type="hidden" id="bookTime" name="time" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="bookName" data-i18n="field_name">Ваше имя</label>
+            <input id="bookName" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="bookPhone" data-i18n="field_phone">Телефон</label>
+            <input id="bookPhone" name="phone" type="tel" placeholder="+998 90 000 00 00" autocomplete="tel" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bookComment" data-i18n="field_comment">Пожелания к визиту (необязательно)</label>
+          <input id="bookComment" name="comment" type="text" maxlength="250" data-i18n-placeholder="ph_comment" placeholder="Например: тихий визит, эспрессо">
+        </div>
+
+        <div id="bookingMessage" class="form-message" hidden></div>
+
+        <button type="submit" id="submitBookingBtn" class="btn btn-gold btn-full" data-i18n="btn_confirm_booking">Подтвердить бронь</button>
+      </form>
+
+      <!-- Brand Ticket Confirmation View -->
+      <div id="bookingTicket" class="booking-ticket" hidden>
+        <div class="ticket-badge">✦ CONFIRMED ✦</div>
+        <div class="ticket-code-wrap">
+          <span data-i18n="ticket_code_label">Код вашей брони</span>
+          <strong id="ticketCode" class="ticket-code">AUR-0000</strong>
+        </div>
+        <div class="ticket-details">
+          <div><span data-i18n="field_service">Услуга</span><strong id="ticketService"></strong></div>
+          <div><span data-i18n="field_master">Мастер</span><strong id="ticketMaster"></strong></div>
+          <div><span data-i18n="field_date">Дата и время</span><strong id="ticketDateTime"></strong></div>
+          <div><span data-i18n="ticket_loyalty">Карта гостя</span><strong id="ticketLoyalty"></strong></div>
+        </div>
+        <p class="ticket-hint" data-i18n="ticket_hint">Сохраните код брони — по нему можно проверить или перенести визит.</p>
+        <div class="ticket-actions">
+          {% if bot_username %}
+          <a href="https://t.me/{{ bot_username }}" target="_blank" rel="noopener" class="btn btn-gold btn-full" data-i18n="ticket_open_bot">Открыть Telegram-бот</a>
+          {% endif %}
+          <button type="button" class="btn btn-outline btn-full" id="bookAnotherBtn" data-i18n="ticket_another">Создать ещё запись</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Lookup / Cancel Modal -->
+  <div id="lookupModal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-lookup></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">{{ salon.name }}</span>
+          <h2 data-i18n="lookup_title">Проверка брони</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-lookup aria-label="Закрыть">×</button>
+      </div>
+      <form id="lookupForm" class="booking-form">
+        <div class="field-row">
+          <div class="field">
+            <label for="lookupCode" data-i18n="lookup_code">Код брони</label>
+            <input id="lookupCode" type="text" placeholder="AUR-1234A" required>
+          </div>
+          <div class="field">
+            <label for="lookupPhone" data-i18n="lookup_phone">Последние 4+ цифр телефона</label>
+            <input id="lookupPhone" type="tel" placeholder="4567" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold btn-full" data-i18n="lookup_btn">Найти запись</button>
+      </form>
+      <div id="lookupResult" class="lookup-result" hidden></div>
+    </div>
+  </div>
+
+  <!-- Leave Review Modal -->
+  <div id="reviewModal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-review></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">{{ salon.name }}</span>
+          <h2 data-i18n="review_modal_title">Ваш отзыв</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-review aria-label="Закрыть">×</button>
+      </div>
+      <form id="reviewForm" class="booking-form">
+        <div class="field-row">
+          <div class="field">
+            <label for="reviewAuthor" data-i18n="field_name">Ваше имя</label>
+            <input id="reviewAuthor" type="text" required>
+          </div>
+          <div class="field">
+            <label for="reviewRating" data-i18n="review_rating">Оценка</label>
+            <select id="reviewRating">
+              <option value="5">★★★★★ (5/5)</option>
+              <option value="4">★★★★☆ (4/5)</option>
+              <option value="3">★★★☆☆ (3/5)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="reviewService" data-i18n="review_service">Услуга и мастер (по желанию)</label>
+          <input id="reviewService" type="text" placeholder="Например: Стрижка • Азиз Каримов">
+        </div>
+        <div class="field">
+          <label for="reviewText" data-i18n="review_text">Впечатления о визите</label>
+          <textarea id="reviewText" rows="3" required></textarea>
+        </div>
+        <div id="reviewMessage" class="form-message" hidden></div>
+        <button type="submit" class="btn btn-gold btn-full" data-i18n="review_submit">Отправить отзыв</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lookbook Lightbox -->
+  <div id="lightboxModal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-lightbox></div>
+    <div class="modal-panel lightbox-panel">
+      <button type="button" class="modal-close lightbox-close" data-close-lightbox aria-label="Закрыть">×</button>
+      <img id="lightboxImg" src="" alt="" class="lightbox-img">
+      <div class="lightbox-body">
+        <span id="lightboxCat" class="gallery-tag"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+        <button type="button" class="btn btn-gold btn-full" id="lightboxBookBtn" data-i18n="lightbox_cta">Записаться на похожий образ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
